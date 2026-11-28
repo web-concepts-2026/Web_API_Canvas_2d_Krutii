@@ -1,5 +1,5 @@
 const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d", {willReadFrequently: true});
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
 const size = document.getElementById("size");
 const color = document.getElementById("color");
 let drawing = false;
@@ -16,15 +16,24 @@ document.getElementById("draw").onclick = function(){
 document.getElementById("erase").onclick = function(){
     mode = "erase";
 };
+document.getElementById("stamp").onclick = function(){
+    mode = "stamp";
+};
 
 canvas.onmousedown = function(e){
     save();
+    if (mode == "stamp"){
+      ctx.fillStyle = color.value;
+      ctx.font = "50px Arial";
+      ctx.fillText("♥", e.offsetX, e.offsetY);
+      return;
+    }
+
     drawing = true;
     ctx.lineWidth = size.value;
     if (mode == "erase"){
         ctx.strokeStyle = "white";
-    }
-    else{
+    } else{
         ctx.strokeStyle = color.value;
     }
     ctx.beginPath();
@@ -32,7 +41,7 @@ canvas.onmousedown = function(e){
 };
 
 canvas.onmousemove = function(e){
-    if (drawing) {
+    if (drawing){
         ctx.lineTo(e.offsetX, e.offsetY);
         ctx.stroke();
     }
